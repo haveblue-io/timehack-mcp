@@ -25,6 +25,37 @@ The authorization server supports dynamic client registration at `https://api.ti
 
 ## Connect
 
+### Cursor
+
+**[Add to Cursor](https://cursor.com/en/install-mcp?name=timehack&config=eyJ1cmwiOiJodHRwczovL2FwaS50aW1laGFjay5haS9tY3AvZGlyZWN0b3J5In0%3D)** to connect to the recommended Timehack endpoint.
+
+This repository is also a Cursor plugin. The plugin connects only to the recommended endpoint.
+
+For manual setup, merge this into `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` in a project:
+
+```json
+{
+  "mcpServers": {
+    "timehack": {
+      "url": "https://api.timehack.ai/mcp/directory"
+    }
+  }
+}
+```
+
+Cursor prompts you to sign in to Timehack. Complete the OAuth sign-in; no API key or custom headers are needed.
+
+Optional: [Add Timehack Code Mode to Cursor](https://cursor.com/en/install-mcp?name=timehack-code&config=eyJ1cmwiOiJodHRwczovL2FwaS50aW1laGFjay5haS9tY3AifQ%3D%3D), or add a server with the URL https://api.timehack.ai/mcp using the same configuration format.
+
+Direct install links:
+
+```text
+cursor://anysphere.cursor-deeplink/mcp/install?name=timehack&config=eyJ1cmwiOiJodHRwczovL2FwaS50aW1laGFjay5haS9tY3AvZGlyZWN0b3J5In0%3D
+cursor://anysphere.cursor-deeplink/mcp/install?name=timehack-code&config=eyJ1cmwiOiJodHRwczovL2FwaS50aW1laGFjay5haS9tY3AifQ%3D%3D
+```
+
+The first direct link adds Timehack; the second adds Timehack Code Mode.
+
 ### VS Code
 
 Add this to `.vscode/mcp.json`:

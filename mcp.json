@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "timehack": {
+      "type": "http",
+      "url": "https://api.timehack.ai/mcp/directory"
+    }
+  }
+}

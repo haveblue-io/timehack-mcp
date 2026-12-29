@@ -1,0 +1,33 @@
+{
+  "name": "timehack",
+  "displayName": "Timehack",
+  "version": "1.0.0",
+  "description": "Manage Timehack calendars, events, availability, bookings, team chat, and places.",
+  "author": {
+    "name": "Have Blue, Inc."
+  },
+  "publisher": "Have Blue, Inc.",
+  "homepage": "https://timehack.ai",
+  "repository": "https://github.com/haveblue-io/timehack-mcp",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "timehack",
+    "calendar",
+    "scheduling",
+    "availability",
+    "bookings",
+    "productivity",
+    "mcp"
+  ],
+  "category": "productivity",
+  "tags": [
+    "calendar",
+    "scheduling",
+    "availability",
+    "bookings",
+    "team-chat",
+    "mcp"
+  ],
+  "mcpServers": "./mcp.json"
+}

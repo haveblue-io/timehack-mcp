@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.timehack/timehack",
+  "title": "Timehack",
+  "description": "Manage Timehack calendars, events, availability, bookings, team chat, and places.",
+  "repository": {
+    "url": "https://github.com/haveblue-io/timehack-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://timehack.ai/",
+  "icons": [
+    {
+      "src": "https://timehack.ai/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.timehack.ai/mcp/directory"
+    }
+  ]
+}

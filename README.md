@@ -83,68 +83,68 @@ Each tool maps to one Timehack API operation. Arguments match that operation's J
 
 | Tool | Title | Description |
 | --- | --- | --- |
-| `list_calendars` | List Calendars | List calendars and linked accounts for the authenticated user. |
-| `get_calendar` | Get Calendar | Get one or more calendars by ID. |
-| `create_calendar` | Create Calendar | Create a calendar for the authenticated user. |
-| `update_calendar` | Update Calendar | Update an existing calendar. |
-| `delete_calendar` | Delete Calendar | Delete a calendar by ID. |
-| `import_calendar` | Import Calendar | Import a calendar from a URL. |
-| `list_events` | List Events | List calendar events (items) for a calendar and optional date span. |
-| `get_event` | Get Event | Get a calendar event (item) by ID. |
-| `search_events_by_location` | Search Events by Location | Search calendar events by location. |
-| `get_availability` | Get Availability | Get free/busy availability across calendars for a date span. |
-| `create_event` | Create Event | Create a calendar event (item). |
-| `update_event` | Update Event | Update an existing calendar event (item). |
-| `delete_event` | Delete Event | Delete a calendar event (item) by ID. |
-| `clear_event` | Clear Event | Clear the contents of a calendar event (item). |
-| `respond_to_event` | Respond to Event | Respond to a calendar event invitation (accept, decline, or tentative). |
-| `list_protocols` | List Protocols | List calendar scheduling protocols for the authenticated user. |
-| `get_protocol` | Get Protocol | Get a calendar scheduling protocol by ID. |
-| `create_protocol` | Create Protocol | Create a calendar scheduling protocol. |
-| `update_protocol` | Update Protocol | Update a calendar scheduling protocol. |
-| `delete_protocol` | Delete Protocol | Delete a calendar scheduling protocol by ID. |
-| `instantiate_protocol` | Instantiate Protocol | Instantiate a calendar scheduling protocol into events. |
-| `get_booking` | Get Booking Page | Get a public booking page by handle or ID. |
-| `get_booking_availability` | Get Booking Availability | Get availability for a public booking page. |
-| `get_organizer` | Get Booking Organizer | Get the organizer for a public booking page. |
-| `book` | Book Appointment | Book an appointment on a public booking page. |
-| `complete_booking` | Complete Booking | Complete a booking that requires a follow-up step. |
-| `get_user_booking` | Get User Booking Settings | Get the authenticated user's booking page settings. |
-| `activate_user_booking` | Activate User Booking | Activate the authenticated user's booking page. |
-| `update_user_booking` | Update User Booking Settings | Update the authenticated user's booking page settings. |
-| `complete_user_booking_availability` | Complete User Booking Availability | Mark booking availability setup as complete. |
-| `list_channels` | List Channels | List team chat channels for the authenticated user. |
-| `get_channel` | Get Channel | Get a team chat channel by ID. |
-| `list_channel_members` | List Channel Members | List members of a team chat channel. |
-| `create_channel` | Create Channel | Create a team chat channel. |
-| `update_channel` | Update Channel | Update a team chat channel. |
-| `delete_channel` | Delete Channel | Delete a team chat channel. |
-| `invite_to_channel` | Invite to Channel | Invite people to a team chat channel. |
-| `open_channel` | Open Channel | Open or focus a team chat channel. |
-| `list_posts` | List Posts | List posts in a team chat channel. |
-| `get_post` | Get Post | Get a team chat post by ID. |
-| `create_post` | Create Post | Create a post in a team chat channel. |
-| `update_post` | Update Post | Update a team chat post. |
-| `delete_post` | Delete Post | Delete a team chat post. |
-| `share_post` | Share Post | Share a team chat post. |
-| `create_reaction` | Create Reaction | Add a reaction to a team chat post. |
-| `delete_reaction` | Delete Reaction | Remove a reaction from a team chat post. |
-| `get_user` | Get User | Get the authenticated user or another user by ID. |
-| `find_user` | Find User | Find a user by handle or identifier. |
-| `list_users` | List Users | List users visible to the authenticated user. |
-| `get_profile` | Get Profile | Get a user's public profile. |
-| `list_linked_accounts` | List Linked Accounts | List external accounts linked to the authenticated user. |
-| `get_linked_account_status` | Get Linked Account Status | Get the status of a linked external account. |
-| `update_linked_account` | Update Linked Account | Update a linked external account. |
-| `delete_linked_account` | Delete Linked Account | Unlink and delete an external account connection. |
-| `get_place` | Get Place | Get a saved place by ID. |
-| `find_place` | Find Place | Find places matching a query. |
-| `create_place` | Create Place | Create a saved place. |
-| `update_place` | Update Place | Update a saved place. |
-| `update_place_coordinate` | Update Place Coordinate | Update the coordinates of a saved place. |
-| `get_conference` | Get Conference | Get a conference meeting link by ID. |
-| `create_conference` | Create Conference | Create a conference meeting link. |
-| `delete_conference` | Delete Conference | Delete a conference meeting link. |
+| `list_calendars` | List Calendars | List calendars and linked calendar accounts for the authenticated user. Use when the user asks which calendars they have or before creating or listing events. |
+| `get_calendar` | Get Calendar | Retrieve one or more calendars by ID for the authenticated user. Use when calendar details such as name, time zone, or color are needed. |
+| `create_calendar` | Create Calendar | Create a new calendar for the authenticated user. Optionally create it on a linked external calendar account. Use for adding a calendar; does not modify existing calendars. |
+| `update_calendar` | Update Calendar | Overwrite fields on an existing calendar (name, description, time zone, color, and related metadata). Use when changing calendar settings. Side effect: replaces the selected fields on the calendar. |
+| `delete_calendar` | Delete Calendar | Delete a calendar by ID from the user's Timehack account, including its locally stored events. Use when the user asks to remove a calendar. Does not delete the corresponding Google calendar on a linked account. |
+| `import_calendar` | Import Calendar | Fetch an iCalendar (.ics) feed from a caller-supplied URL and import it as a calendar. Use when the user provides a public calendar URL. Side effects: performs an HTTP GET to that URL and may upsert an existing calendar that shares the same URL. |
+| `list_events` | List Events | List calendar events for a calendar, optionally limited by a date span. Use when showing upcoming or historical events on a known calendar. |
+| `get_event` | Get Event | Retrieve a single calendar event by ID. Use when event details such as time, attendees, or location are needed. |
+| `search_events_by_location` | Search Events by Location | Search the user's calendar events by location (postal address or coordinates). Use when finding events that take place at or near a place. Searches the user's calendars, not a global place directory. |
+| `get_availability` | Get Availability | Get free/busy availability across one or more calendars for a date span. Use when checking when the user is free before scheduling. |
+| `create_event` | Create Event | Create a calendar event on a calendar the user can write to. Use when scheduling a new meeting or event. Side effects: may email arbitrary attendees or post to team chat when notification channels are provided, and may create a conference link. |
+| `update_event` | Update Event | Overwrite fields on an existing calendar event. Use when changing time, attendees, location, or other event details. Side effects: replaces selected event fields and may notify attendees when notification channels are provided. |
+| `delete_event` | Delete Event | Delete a calendar event by ID (a single instance or a recurring series, depending on recurrence options). Use when removing an event. Side effects: may notify attendees when notification channels are provided. |
+| `clear_event` | Clear Event | Delete events on a calendar, optionally limited to a date span. Use when clearing many events from a calendar rather than deleting one event by ID. Side effect: permanently removes matching events on that calendar. |
+| `respond_to_event` | Respond to Event | Respond to a calendar invitation with accept, decline, or tentative. Use when the user wants to RSVP. Side effect: overwrites the user's response status and may be visible to the organizer and other attendees. |
+| `list_protocols` | List Scheduling Templates | List reusable scheduling templates for the authenticated user (saved meeting patterns such as duration and defaults). Use when browsing templates before creating or instantiating one. |
+| `get_protocol` | Get Scheduling Template | Retrieve a reusable scheduling template by ID. Use when inspecting template defaults before instantiating or updating it. |
+| `create_protocol` | Create Scheduling Template | Create a reusable scheduling template (meeting pattern with defaults). Use when saving a new template. Does not create calendar events by itself. |
+| `update_protocol` | Update Scheduling Template | Overwrite fields on an existing scheduling template. Use when changing template defaults. Side effect: replaces the stored template fields. |
+| `delete_protocol` | Delete Scheduling Template | Delete a reusable scheduling template by ID. Use when removing a template the user no longer needs. |
+| `instantiate_protocol` | Instantiate Scheduling Template | Build a calendar event payload from a scheduling template for a chosen calendar and start time. Use when previewing what a template would create. Read-only: does not persist the event; call create_event to save it. |
+| `get_booking` | Get Booking Page | Retrieve a public booking page or booking item by ID. Use when reading public booking details shared via a booking link. |
+| `get_booking_availability` | Get Booking Availability | Get open time slots for a public booking page. Use when showing when a bookable person or resource is available on their public page. |
+| `get_organizer` | Get Booking Organizer | Look up the organizer of a public booking page by handle or email. Use when resolving who owns a public booking link. |
+| `book` | Book Appointment | Book an appointment on a public booking page for a chosen start time. Use when confirming a slot on someone else's public booking page. Side effect: creates a calendar event on the organizer's calendar with the booker as an attendee. |
+| `complete_booking` | Complete Booking | Submit a follow-up message to complete a public booking intake (for example gathering name and email). Use after starting a booking that needs additional details. Collects booker identity on a public booking flow; does not by itself create the final calendar event. |
+| `get_user_booking` | Get User Booking Settings | Get the authenticated user's public booking page settings. Use when reviewing or configuring their booking page. May create default settings if none exist yet. |
+| `activate_user_booking` | Activate User Booking | Enable or disable the authenticated user's public booking page. Use when publishing or unpublishing booking. Side effect: disabling removes the page from public booking. |
+| `update_user_booking` | Update User Booking Settings | Overwrite the authenticated user's public booking settings such as destination calendar, blocked calendars, and time zone. Use when changing how public bookings are scheduled. Side effect: changes the live public booking configuration. |
+| `complete_user_booking_availability` | Complete User Booking Availability | Turn a free-form availability description into booking hours for the authenticated user's public booking page. Use when the user describes when they can be booked. Side effect: overwrites stored public availability hours. |
+| `list_channels` | List Channels | List team chat channels for a linked team-chat account (for example Slack). Use when browsing channels the user can access in that workspace. |
+| `get_channel` | Get Channel | Retrieve a team chat channel by ID. Use when channel metadata such as name or topic is needed. |
+| `list_channel_members` | List Channel Members | List members of a team chat channel. Use when showing who is in a channel before inviting or messaging. |
+| `create_channel` | Create Channel | Create a team chat channel in a linked workspace and optionally invite members. Use when starting a new channel. Side effect: may invite workspace users into the new channel. |
+| `update_channel` | Update Channel | Overwrite team chat channel metadata such as name, purpose, or topic. Use when renaming or retitling a channel. Side effect: replaces the selected channel fields in the linked workspace. |
+| `delete_channel` | Delete Channel | Archive or delete a team chat channel in the linked workspace. Use when the user asks to remove a channel. |
+| `invite_to_channel` | Invite to Channel | Invite people to a team chat channel by workspace user ID or email. Use when adding members to an existing channel. Side effect: adds those people to the channel in the linked workspace. |
+| `open_channel` | Open Channel | Open or focus a direct message or multi-person DM in a linked team-chat workspace. Use when starting a DM conversation. Does not send a message by itself. |
+| `list_posts` | List Posts | List posts in a team chat channel or thread. Use when reading recent messages in a known channel. |
+| `get_post` | Get Post | Retrieve a team chat post by ID. Use when a specific message's content is needed. |
+| `create_post` | Create Post | Post a message to a team chat channel or thread. Use when sending chat text on the user's behalf. Side effect: irreversibly sends the message to channel members. |
+| `update_post` | Update Post | Overwrite the text of an existing team chat post. Use when editing a previously sent message. Side effect: replaces the visible message content for channel members. |
+| `delete_post` | Delete Post | Delete a team chat post by ID. Use when removing a message from a channel. |
+| `share_post` | Share Post | Share a calendar event into a team chat channel or thread, optionally attaching an .ics file. Use when posting event details to chat. Side effect: irreversibly sends the share message to channel members. |
+| `create_reaction` | Create Reaction | Add an emoji reaction to a team chat post. Use when reacting to a message. Additive only; does not remove other reactions. |
+| `delete_reaction` | Delete Reaction | Remove an emoji reaction from a team chat post. Use when clearing a reaction the user previously added. |
+| `get_user` | Get User | Retrieve the authenticated user or another visible user by ID. Use when user profile fields are needed for a known ID. |
+| `find_user` | Find User | Find a user by email in a linked team-chat workspace. Use when resolving a workspace member from an email address. |
+| `list_users` | List Users | List users visible to the authenticated user in a linked team-chat workspace. Use when browsing workspace members. |
+| `get_profile` | Get Profile | Get the authenticated user's Timehack profile and subscription entitlements. Use when checking who is signed in or which features they can access. |
+| `list_linked_accounts` | List Linked Accounts | List external accounts linked to the authenticated user (calendar, chat, conference providers). Use when showing connected accounts. May disable accounts that exceed the user's plan limits. |
+| `get_linked_account_status` | Get Linked Account Status | Get the connection status of a linked external account. Use when diagnosing auth or sync issues. May refresh and persist OAuth tokens for that account. |
+| `update_linked_account` | Update Linked Account | Overwrite settings on a linked external account, such as the disabled flag. Use when enabling or disabling a connection. Side effect: changes access to that linked account. |
+| `delete_linked_account` | Delete Linked Account | Unlink and delete an external account connection for the authenticated user. Use when disconnecting a provider. Side effect: revokes that linked-account access in Timehack. |
+| `get_place` | Get Place | Retrieve saved places by ID. Use when place details such as name or coordinates are needed for known IDs. |
+| `find_place` | Find Place | Search for places matching a free-text query via Apple Maps geocoding. Use when looking up addresses or businesses that are not already saved. May persist newly found places into the place catalog. |
+| `create_place` | Create Place | Geocode and save a place from a name and/or postal address. Use when storing a location for later events. Side effect: queries Apple Maps and saves the resulting place. |
+| `update_place` | Update Place | Overwrite fields on a saved place such as name or address. Use when correcting a stored location. Side effect: replaces the selected place fields. |
+| `update_place_coordinate` | Update Place Coordinate | Overwrite the geographic coordinates of a saved place. Use when correcting a place's map position. Side effect: replaces the stored coordinates. |
+| `get_conference` | Get Conference | Retrieve a conference meeting by ID from a linked conference provider. Use when meeting join details are needed for a known conference. |
+| `create_conference` | Create Conference | Create a conference meeting link on a linked provider account (for example Zoom). Use when the user needs a new joinable meeting link. Anyone with the resulting link may be able to join depending on provider settings. |
+| `delete_conference` | Delete Conference | Delete a conference meeting by ID on the linked provider. Use when removing a meeting link that is no longer needed. |
 
 ## Tools on `/mcp` (Code Mode)
 
